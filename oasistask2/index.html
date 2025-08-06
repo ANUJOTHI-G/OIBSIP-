@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anujothi G | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      background: linear-gradient(45deg, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: #ccc;
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .profile-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .profile-card img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-right: 2rem;
+      border: 5px solid #ff512f;
+      box-shadow: 0 0 20px rgba(255, 81, 47, 0.4);
+    }
+
+    .profile-info {
+      max-width: 500px;
+    }
+
+    .profile-info p {
+      margin: 0.5rem 0;
+      color: #ddd;
+    }
+
+    .profile-info a {
+      color: #ff94c2;
+      text-decoration: none;
+    }
+
+    .section {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .section h2 {
+      color: #ffcc70;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.6rem;
+    }
+
+    a.button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #ff512f, #dd2476);
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+    a.button:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      padding: 2rem 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-card img {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <header>
+      <h1>Anujothi G</h1>
+      <p>Web Developer | UI/UX Designer | Tech Explorer</p>
+    </header>
+
+    <section class="profile-card">
+      <img src="anupro.jpeg" alt="Anujothi G">
+      <div class="profile-info">
+        <p><strong>📞</strong> +91-9345038188</p>
+        <p><strong>📧</strong> <a href="mailto:g.anujothi@gmail.com">g.anujothi@gmail.com</a></p>
+        <p><strong>📍</strong> Coimbatore, Tamil Nadu</p>
+        <p><a href="https://www.linkedin.com/in/anujothi-g-b446b3344">LinkedIn</a> |
+           <a href="https://github.com/ANUJOTHI-G">GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>🎯 Career Objective</h2>
+      <p>
+        A detail-oriented and creative web developer with a strong interest in clean, user-centered designs. Passionate about blending code and design to create seamless digital experiences that connect with people.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>💡 Technical Skills</h2>
+      <ul>
+        <li><strong>Languages:</strong> C, Java, Python</li>
+        <li><strong>Frontend:</strong> HTML, CSS, JavaScript, React</li>
+        <li><strong>Backend:</strong> Spring Boot, MySQL</li>
+        <li><strong>Design:</strong> Canva, Figma, Adobe XD</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>🚀 Projects</h2>
+      <p><strong>The Souled Store – Fashion Platform</strong></p>
+      <ul>
+        <li>Full-stack app using React, Spring Boot, and MySQL</li>
+        <li>Clean UI for browsing and shopping by category</li>
+        <li>Admin panel with CRUD and secure login</li>
+        <li><a href="https://github.com/ANUJOTHI-G/TheSouledStore">🔗 View on GitHub</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>📄 Resume</h2>
+      <p>You can view or download my resume here:</p>
+      <a href="resume.pdf" class="button" download>⬇ Download Resume</a>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Anujothi G • Designed with ❤️</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
