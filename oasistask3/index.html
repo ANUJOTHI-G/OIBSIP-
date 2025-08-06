@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stylish Temperature Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #83a4d4, #b6fbff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .converter {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      width: 100%;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .converter h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4caf50;
+      outline: none;
+      box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+    }
+
+    .unit-selection {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .unit-selection input[type="radio"] {
+      display: none;
+    }
+
+    .unit-selection label {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      margin: 0 5px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .unit-selection input[type="radio"]:checked + label {
+      background-color: #4caf50;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+    }
+
+    .converter button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .converter button:hover {
+      background: #43a047;
+      transform: translateY(-1px);
+    }
+
+    .result {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    @media (max-width: 480px) {
+      .converter {
+        padding: 20px 15px;
+      }
+
+      .unit-selection label {
+        font-size: 12px;
+        padding: 8px 0;
+      }
+
+      .converter h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h2>Temperature Converter</h2>
+    
+    <input type="number" id="tempInput" placeholder="Enter temperature" />
+
+    <div class="unit-selection">
+      <input type="radio" name="unit" value="celsius" id="celsius" checked />
+      <label for="celsius">Celsius</label>
+
+      <input type="radio" name="unit" value="fahrenheit" id="fahrenheit" />
+      <label for="fahrenheit">Fahrenheit</label>
+
+      <input type="radio" name="unit" value="kelvin" id="kelvin" />
+      <label for="kelvin">Kelvin</label>
+    </div>
+
+    <button onclick="convertTemperature()">Convert</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function convertTemperature() {
+      const tempInput = document.getElementById('tempInput').value;
+      const unit = document.querySelector('input[name="unit"]:checked').value;
+      const resultDisplay = document.getElementById('result');
+
+      if (tempInput === '' || isNaN(tempInput)) {
+        resultDisplay.textContent = "Please enter a valid number.";
+        return;
+      }
+
+      const temp = parseFloat(tempInput);
+      let c, f, k;
+      let resultText = '';
+
+      switch (unit) {
+        case 'celsius':
+          f = (temp * 9/5) + 32;
+          k = temp + 273.15;
+          resultText = `${temp} °C = ${f.toFixed(2)} °F = ${k.toFixed(2)} K`;
+          break;
+        case 'fahrenheit':
+          c = (temp - 32) * 5/9;
+          k = c + 273.15;
+          resultText = `${temp} °F = ${c.toFixed(2)} °C = ${k.toFixed(2)} K`;
+          break;
+        case 'kelvin':
+          c = temp - 273.15;
+          f = (c * 9/5) + 32;
+          resultText = `${temp} K = ${c.toFixed(2)} °C = ${f.toFixed(2)} °F`;
+          break;
+      }
+
+      resultDisplay.textContent = resultText;
+    }
+  </script>
+</body>
+</html>
